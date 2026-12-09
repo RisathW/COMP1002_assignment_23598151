@@ -1,0 +1,93 @@
+=== Module 1 - Graph ===
+
+--- Test graph: 12 locations, 12 edges ---
+  H      : B[15.0] A[10.0] 
+  A      : G[30.0] C[12.0] H[10.0] 
+  B      : C[8.0] H[15.0] 
+  C      : D[5.0] B[8.0] A[12.0] 
+  D      : F[20.0] E[9.0] C[5.0] 
+  E      : F[7.0] D[9.0] 
+  F      : G[6.0] D[20.0] E[7.0] 
+  G      : F[6.0] L[11.0] A[30.0] 
+  L      : G[11.0] 
+  I      : J[4.0] 
+  J      : I[4.0] 
+  K      : (isolated - no connections)
+
+--- Construction ---
+  PASS  12 locations inserted
+  PASS  12 undirected edges inserted
+  PASS  edge stored H->A
+  PASS  edge stored A->H (undirected)
+  PASS  K is the only isolated location
+
+--- BFS from H ---
+  BFS from H
+    Level 0: (1) H
+    Level 1: (2) A, B
+    Level 2: (2) C, G
+    Level 3: (3) D, F, L
+    Level 4: (1) E
+    Reachable: 9 of 12
+    Not reachable: I, J, K
+  PASS  levels: H=0, A and B=1, C and G=2, F=3, E=4
+  PASS  I, J, K are not reachable from H
+  BFS from K
+    Level 0: (1) K
+    Reachable: 1 of 12
+    Not reachable: H, A, B, C, D, E, F, G, L, I, J
+  PASS  BFS from isolated K reaches only K
+  BFS: location 'ZZZ' does not exist.
+  PASS  BFS from an invalid location gives null
+
+--- DFS cycle detection ---
+  DFS from H: CYCLE FOUND
+    C -> D -> F -> G -> A -> C
+  PASS  a cycle is found
+  PASS  the cycle is closed (first id repeated at the end)
+  PASS  every step of the cycle is a real edge
+  PASS  DFS from an invalid location gives null
+  DFS from X: no cycle found.
+  PASS  a path has no cycle
+  PASS  cycle in another part is found from isolated P
+
+--- Dijkstra ---
+  Dijkstra H -> F: 43.0 min (5 hops)
+    Path: H -> A -> C -> D -> E -> F
+  Dijkstra H -> L: 51.0 min (3 hops)
+    Path: H -> A -> G -> L
+  PASS  H -> C = 22 (via A, not via B = 23)
+  PASS  H -> F = 43 (H A C D E F)
+  PASS  H -> G = 40 (direct A-G, not via F = 49)
+  PASS  H -> L = 51 (H A G L)
+  PASS  route to L is H, A, G, L
+  Dijkstra H -> I: NO ROUTE (not connected).
+  PASS  H -> I is unreachable
+  Dijkstra: destination 'ZZZ' does not exist.
+  Dijkstra: source 'ZZZ' does not exist.
+  PASS  Dijkstra from an invalid location gives null
+
+--- Edge cases (insertion) ---
+  PASS  duplicate location rejected
+  PASS  blank location id rejected
+  PASS  duplicate edge rejected
+  PASS  reverse duplicate edge rejected
+  PASS  edge to an unknown location rejected
+  PASS  self loop rejected
+  PASS  zero weight rejected
+  PASS  negative weight rejected
+  PASS  NaN weight rejected
+  PASS  rejected edges do not change the edge count
+  PASS  graph grows past its first capacity (100 locations)
+
+--- Real network (data/ files) ---
+  93 locations, 179 connections, 4 isolated
+  Dijkstra HUB -> c81cd: 88.7 min (8 hops)
+    Path: HUB -> 853e0 -> dad62 -> ca42d -> 48383 -> bcdff -> doj25 -> c96c9 -> c81cd
+  Dijkstra HUB -> 5e564: NO ROUTE (not connected).
+  PASS  93 locations (92 farms + hub)
+  PASS  179 connections
+  PASS  closed farms are isolated
+  PASS  HUB -> c81cd takes 88.7 min
+  PASS  an isolated farm has no route from the hub
+--- Module 1 - Graph: 38 passed, 0 failed ---

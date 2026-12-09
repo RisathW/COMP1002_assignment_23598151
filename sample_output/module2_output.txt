@@ -1,0 +1,212 @@
+=== Module 2 - Hash table ===
+
+--- Inserting 92 farms ---
+  insert 7b117 -> bucket 11
+  insert 5e564 -> bucket 5
+  insert qlctx -> bucket 29
+  insert 853e0 -> bucket 24
+  insert 58yzc -> bucket 8
+  insert 6bfba -> bucket 29
+      COLLISION - chain is now bucket[29]: 6bfba -> qlctx
+  insert d0956 -> bucket 9
+  insert b5492 -> bucket 11
+      COLLISION - chain is now bucket[11]: b5492 -> 7b117
+  insert 2de13 -> bucket 16
+  insert d026f -> bucket 28
+  == after 10 inserts: load factor 0.323 (capacity 31)
+  insert 18c86 -> bucket 8
+      COLLISION - chain is now bucket[8]: 18c86 -> 58yzc
+  insert 975d8 -> bucket 28
+      COLLISION - chain is now bucket[28]: 975d8 -> d026f
+  insert c81cd -> bucket 10
+  insert 32e0e -> bucket 11
+      COLLISION - chain is now bucket[11]: 32e0e -> b5492 -> 7b117
+  insert 3030b -> bucket 8
+      COLLISION - chain is now bucket[8]: 3030b -> 18c86 -> 58yzc
+  insert cc5fd -> bucket 5
+      COLLISION - chain is now bucket[5]: cc5fd -> 5e564
+  insert 3481b -> bucket 4
+  insert 359cd -> bucket 0
+  insert v2jbu -> bucket 12
+  insert 5e29d -> bucket 25
+  == after 20 inserts: load factor 0.645 (capacity 31)
+  insert f0f53 -> bucket 2
+  insert c3746 -> bucket 51  [table resized, capacity now 67]
+  insert e18a0 -> bucket 2
+  insert 50d81 -> bucket 62
+      COLLISION - chain is now bucket[62]: 50d81 -> d026f -> 7b117 -> 3030b
+  insert 24tju -> bucket 59
+      COLLISION - chain is now bucket[59]: 24tju -> c81cd
+  insert c96c9 -> bucket 28
+  insert dad62 -> bucket 35
+  insert 5ac2a -> bucket 42
+  insert d51e6 -> bucket 54
+  insert 2d6d4 -> bucket 32
+      COLLISION - chain is now bucket[32]: 2d6d4 -> 18c86
+  == after 30 inserts: load factor 0.448 (capacity 67)
+  insert 64f18 -> bucket 43
+      COLLISION - chain is now bucket[43]: 64f18 -> 2de13 -> b5492 -> 32e0e
+  insert b2c1d -> bucket 18
+  insert aefea -> bucket 30
+  insert 19285 -> bucket 18
+      COLLISION - chain is now bucket[18]: 19285 -> b2c1d
+  insert 1cc85 -> bucket 7
+  insert f8c08 -> bucket 24
+  insert ae4b8 -> bucket 36
+  insert da16d -> bucket 13
+  insert 95bb1 -> bucket 36
+      COLLISION - chain is now bucket[36]: 95bb1 -> ae4b8
+  insert 60e63 -> bucket 56
+  == after 40 inserts: load factor 0.597 (capacity 67)
+  insert 7d2dd -> bucket 15
+      COLLISION - chain is now bucket[15]: 7d2dd -> f0f53
+  insert a6d66 -> bucket 19
+      COLLISION - chain is now bucket[19]: a6d66 -> 853e0
+  insert a32c5 -> bucket 29
+  insert 7b962 -> bucket 5
+  insert 7096a -> bucket 2
+      COLLISION - chain is now bucket[2]: 7096a -> e18a0
+  insert 30b13 -> bucket 8
+  insert 766c3 -> bucket 73  [table resized, capacity now 137]
+  insert e270d -> bucket 72
+  insert e5940 -> bucket 55
+  insert 2d780 -> bucket 59
+  == after 50 inserts: load factor 0.365 (capacity 137)
+  insert bcdff -> bucket 74
+  insert e33f0 -> bucket 67
+      COLLISION - chain is now bucket[67]: e33f0 -> da16d
+  insert 8ea13 -> bucket 4
+      COLLISION - chain is now bucket[4]: 8ea13 -> 18c86
+  insert 65e30 -> bucket 64
+      COLLISION - chain is now bucket[64]: 65e30 -> 7b962
+  insert f4386 -> bucket 116
+  insert 81f68 -> bucket 58
+  insert 770bb -> bucket 52
+  insert 974d7 -> bucket 81
+      COLLISION - chain is now bucket[81]: 974d7 -> 975d8
+  insert 53a88 -> bucket 60
+  insert 65199 -> bucket 73
+      COLLISION - chain is now bucket[73]: 65199 -> 766c3
+  == after 60 inserts: load factor 0.438 (capacity 137)
+  insert 48383 -> bucket 52
+      COLLISION - chain is now bucket[52]: 48383 -> 770bb
+  insert ce71b -> bucket 136
+  insert 0241e -> bucket 60
+      COLLISION - chain is now bucket[60]: 0241e -> 53a88
+  insert 4dec2 -> bucket 101
+  insert kdhdc -> bucket 102
+  insert ca42d -> bucket 52
+      COLLISION - chain is now bucket[52]: ca42d -> 48383 -> 770bb
+  insert 8d586 -> bucket 73
+      COLLISION - chain is now bucket[73]: 8d586 -> 65199 -> 766c3
+  insert w76rr -> bucket 33
+  insert b2847 -> bucket 34
+      COLLISION - chain is now bucket[34]: b2847 -> 64f18
+  insert c6e42 -> bucket 111
+  == after 70 inserts: load factor 0.511 (capacity 137)
+  insert 1bac8 -> bucket 45
+  insert c4ffa -> bucket 26
+  insert 17e41 -> bucket 23
+  insert fd542 -> bucket 104
+  insert 009a2 -> bucket 73
+      COLLISION - chain is now bucket[73]: 009a2 -> 8d586 -> 65199 -> 766c3
+  insert 0bfa4 -> bucket 98
+      COLLISION - chain is now bucket[98]: 0bfa4 -> 3030b
+  insert mh4yl -> bucket 109
+  insert p2vf9 -> bucket 57
+  insert 5hwge -> bucket 135
+      COLLISION - chain is now bucket[135]: 5hwge -> c3746
+  insert hm23n -> bucket 73
+      COLLISION - chain is now bucket[73]: hm23n -> 009a2 -> 8d586 -> 65199 -> 766c3
+  == after 80 inserts: load factor 0.584 (capacity 137)
+  insert mk2u1 -> bucket 67
+      COLLISION - chain is now bucket[67]: mk2u1 -> e33f0 -> da16d
+  insert sqlks -> bucket 37
+      COLLISION - chain is now bucket[37]: sqlks -> f8c08
+  insert mkc7g -> bucket 107
+      COLLISION - chain is now bucket[107]: mkc7g -> b5492
+  insert emkkr -> bucket 34
+      COLLISION - chain is now bucket[34]: emkkr -> b2847 -> 64f18
+  insert 6yjk9 -> bucket 35
+  insert 3e222 -> bucket 82
+  insert 0211b -> bucket 60
+      COLLISION - chain is now bucket[60]: 0211b -> 0241e -> 53a88
+  insert 17kfx -> bucket 20
+  insert 56jwf -> bucket 125
+  insert 9f85b -> bucket 67
+      COLLISION - chain is now bucket[67]: 9f85b -> mk2u1 -> e33f0 -> da16d
+  == after 90 inserts: load factor 0.657 (capacity 137)
+  insert doj25 -> bucket 119
+      COLLISION - chain is now bucket[119]: doj25 -> 3481b -> 5e29d
+  insert 87034 -> bucket 49
+      COLLISION - chain is now bucket[49]: 87034 -> 6bfba
+  final: records=92 capacity=137 load factor=0.672 collisions=38 resizes=2 longest chain=5 empty buckets=72
+  PASS  every farm inserted without a duplicate
+  PASS  all 92 farms stored (at least 40 required)
+  PASS  load factor stays at or below 0.7
+  PASS  capacity 137 is prime
+
+--- Collision example ---
+  PASS  at least one collision exists
+  bucket[4]: 8ea13 -> 18c86
+  (all of these FarmIDs hash to bucket 4; they are kept in a chain)
+  PASS  collision counter is above 0 (38)
+
+--- Search ---
+  search 7b117 -> FOUND
+  FarmID  : 7b117
+  Name    : Asher Road Farm
+  Species : Chickens
+  Lat,Lng : -31.670609, 115.950745
+  Address : 76 Asher Road, Bullsbrook WA 6084, Australia
+  Status  : Open
+  PASS  successful search returns the record
+  search nope1 -> NOT FOUND (no such FarmID)
+  PASS  unsuccessful search returns null
+  PASS  search(null) is safe
+  PASS  every stored farm can be found again
+
+--- Delete ---
+  delete 6bfba
+  PASS  delete an existing farm
+  PASS  size drops by one
+  search 6bfba after the delete -> NOT FOUND
+  PASS  deleted farm can no longer be found
+  delete 6bfba again -> not deleted (it is not in the table)
+  PASS  deleting it again fails
+  PASS  deleting a missing FarmID fails safely
+  PASS  delete(null) is safe
+  PASS  the other farms are still found after a delete
+  PASS  a deleted farm can be inserted again
+  PASS  duplicate FarmID rejected
+
+--- Validation ---
+  rejected: FarmID is missing
+  PASS  empty FarmID rejected
+  rejected: FarmID 'a b' has an invalid character ' '
+  PASS  FarmID with a space rejected
+  rejected: Farm name is empty
+  PASS  empty farm name rejected
+  rejected: Latitude 'abc' is not a number
+  PASS  non-numeric latitude rejected
+  rejected: Longitude '' is not a number
+  PASS  missing longitude rejected
+  rejected: Latitude 95 is out of range
+  PASS  latitude above 90 rejected
+  rejected: Longitude 200 is out of range
+  PASS  longitude above 180 rejected
+  PASS  insert(null) is safe
+  PASS  a valid record is accepted
+
+--- Resize ---
+  capacity 31 -> 557 after 200 inserts (4 resizes)
+  PASS  table grew
+  PASS  no record lost while resizing
+  PASS  records found after resizing
+
+--- Load factor and performance summary ---
+  records=92 capacity=137 load factor=0.672 collisions=39 resizes=2 longest chain=5 empty buckets=72
+  load factor is kept at or below 0.7; the table starts at 31 buckets and doubles to the next prime.
+  average case: insert, search and delete are O(1): a successful search looks at about 1.34 nodes (1 + load factor / 2).
+  worst case: O(n) if every key hashed to one bucket; here the longest chain is only 5.
+--- Module 2 - Hash table: 31 passed, 0 failed ---

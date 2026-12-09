@@ -1,0 +1,228 @@
+=== Module 3 - Heap scheduling ===
+
+--- Priority formula P = F / ((T + 30) / 60) ---
+  F=85 t, T=88.7 min -> P=42.97
+  PASS  P(85, 88.7) is about 42.96
+  PASS  transport time of zero works: P(10, 0) = 20
+  PASS  more feedstock gives a higher priority
+  PASS  longer travel gives a lower priority
+
+--- Heap tie-breaking ---
+  PASS  equal priority: more feedstock first (B)
+  PASS  equal priority and feedstock: earlier first (C)
+
+--- Submitting the requests in data/collection_requests.csv ---
+(farm 0bfa4 was deleted from the hash table to test a deleted farm)
+
+REQUEST R001  FarmID='c81cd'  F='85'
+  hash table : found c81cd = Charla Downs Feedlot (Cows/cattle)
+  Dijkstra   : T = 88.7 min
+  priority   : P = 85.0 / ((88.7 + 30) / 60) = 42.97
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) ]
+
+REQUEST R002  FarmID='bcdff'  F='48'
+  hash table : found bcdff = Nambeelup Piggery (Pigs)
+  Dijkstra   : T = 44.7 min
+  priority   : P = 48.0 / ((44.7 + 30) / 60) = 38.55
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) ]
+
+REQUEST R003  FarmID='c4ffa'  F='12'
+  hash table : found c4ffa = Treeby Egg Farm (Chickens)
+  Dijkstra   : T = 8.5 min
+  priority   : P = 12.0 / ((8.5 + 30) / 60) = 18.70
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) ]
+
+REQUEST R004  FarmID='65e30'  F='110'
+  hash table : found 65e30 = Paradise Beef Cattle Feedlot (Cows/cattle)
+  Dijkstra   : T = 196.4 min
+  priority   : P = 110.0 / ((196.4 + 30) / 60) = 29.15
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) ]
+
+REQUEST R005  FarmID='doj25'  F='60'
+  hash table : found doj25 = Westpork - Pinjarra Piggery (Pigs)
+  Dijkstra   : T = 67.3 min
+  priority   : P = 60.0 / ((67.3 + 30) / 60) = 37.00
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) ]
+
+REQUEST R006  FarmID='7b117'  F='18'
+  hash table : found 7b117 = Asher Road Farm (Chickens)
+  Dijkstra   : T = 90.5 min
+  priority   : P = 18.0 / ((90.5 + 30) / 60) = 8.96
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) ]
+
+REQUEST R007  FarmID='58yzc'  F='40'
+  hash table : found 58yzc = Belvedere Valley Farm (Cows/cattle)
+  Dijkstra   : T = 341.0 min
+  priority   : P = 40.0 / ((341.0 + 30) / 60) = 6.47
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) ]
+
+REQUEST R008  FarmID='974d7'  F='35'
+  hash table : found 974d7 = Pindari Piggery (Pigs)
+  Dijkstra   : T = 74.7 min
+  priority   : P = 35.0 / ((74.7 + 30) / 60) = 20.06
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) ]
+
+REQUEST R009  FarmID='cc5fd'  F='95'
+  hash table : found cc5fd = Cullalla Feedlot (Cows/cattle)
+  Dijkstra   : T = 143.9 min
+  priority   : P = 95.0 / ((143.9 + 30) / 60) = 32.78
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) ]
+
+REQUEST R010  FarmID='48383'  F='22'
+  hash table : found 48383 = Preston Poultry (Chickens)
+  Dijkstra   : T = 31.0 min
+  priority   : P = 22.0 / ((31.0 + 30) / 60) = 21.64
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) ]
+
+REQUEST R011  FarmID='f4386'  F='52'
+  hash table : found f4386 = Peel Pork Piggery (Pigs)
+  Dijkstra   : T = 103.7 min
+  priority   : P = 52.0 / ((103.7 + 30) / 60) = 23.34
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) ]
+
+REQUEST R012  FarmID='24tju'  F='70'
+  hash table : found 24tju = Garstone Sheep Feedlot (Sheep)
+  Dijkstra   : T = 179.6 min
+  priority   : P = 70.0 / ((179.6 + 30) / 60) = 20.04
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) | 11:R006(P=9.0) ]
+
+REQUEST R013  FarmID='8d586'  F='75'
+  hash table : found 8d586 = Semini Feedlot (Cows/cattle)
+  Dijkstra   : T = 242.7 min
+  priority   : P = 75.0 / ((242.7 + 30) / 60) = 16.50
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) | 11:R006(P=9.0) | 12:R013(P=16.5) ]
+
+REQUEST R014  FarmID='5e564'  F='45'
+  hash table : found 5e564 = Australind Piggery (Pigs)
+  REJECTED: NO ROUTE - farm 5e564 is not connected to the hub; a valid collection route cannot currently be calculated
+
+REQUEST R015  FarmID='f458e'  F='30'
+  REJECTED: farm f458e is not in the hash table (missing or deleted record)
+
+REQUEST R016  FarmID='ab#12'  F='20'
+  REJECTED: FarmID 'ab#12' has an invalid character '#'
+
+REQUEST R017  FarmID='c96c9'  F='-10'
+  REJECTED: EstimatedFeedstock must be greater than 0 (got -10)
+
+REQUEST R018  FarmID='c6e42'  F='abc'
+  REJECTED: EstimatedFeedstock 'abc' is not a number
+
+REQUEST R019  FarmID='60e63'  F='0'
+  REJECTED: EstimatedFeedstock must be greater than 0 (got 0)
+
+REQUEST R020  FarmID='56jwf'  F='750'
+  REJECTED: EstimatedFeedstock 750 t is above the limit of 200.0 t
+
+REQUEST R021  FarmID='bcdff'  F='20'
+  REJECTED: duplicate - farm bcdff already has pending request R002
+
+REQUEST R002  FarmID='qlctx'  F='30'
+  REJECTED: duplicate RequestID R002
+
+REQUEST R022  FarmID='0bfa4'  F='55'
+  REJECTED: farm 0bfa4 is not in the hash table (missing or deleted record)
+
+REQUEST R023  FarmID=''  F='25'
+  REJECTED: FarmID is missing
+
+REQUEST R024  FarmID='HUB'  F='10'
+  REJECTED: farm HUB is not in the hash table (missing or deleted record)
+
+  PASS  25 requests read
+  PASS  13 valid requests accepted (10 insertions needed)
+  PASS  12 edge-case requests rejected without a crash
+  PASS  heap property held after every insertion
+Heap as a tree:
+    L0: R001(P=43.0)   
+    L1: R002(P=38.6)   R012(P=20.0)   
+    L2: R009(P=32.8)   R005(P=37.0)   R003(P=18.7)   R007(P=6.5)   
+    L3: R008(P=20.1)   R004(P=29.2)   R010(P=21.6)   R011(P=23.3)   R006(P=9.0)   R013(P=16.5)   
+
+--- Extraction (collection order) ---
+PEEK    next collection: R001 farm=c81cd (Charla Downs Feedlot) F=85.0 t T=88.7 min P=42.97
+EXTRACT R001 farm=c81cd (Charla Downs Feedlot) F=85.0 t T=88.7 min P=42.97
+  heap after extraction (percolate down):
+    [ 0:R002(P=38.6) | 1:R005(P=37.0) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R013(P=16.5) | 11:R006(P=9.0) ]
+  collection #1: R001 P=42.97
+EXTRACT R002 farm=bcdff (Nambeelup Piggery) F=48.0 t T=44.7 min P=38.55
+  heap after extraction (percolate down):
+    [ 0:R005(P=37.0) | 1:R009(P=32.8) | 2:R012(P=20.0) | 3:R004(P=29.2) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R006(P=9.0) | 9:R010(P=21.6) | 10:R013(P=16.5) ]
+  collection #2: R002 P=38.55
+EXTRACT R005 farm=doj25 (Westpork - Pinjarra Piggery) F=60.0 t T=67.3 min P=37.00
+  heap after extraction (percolate down):
+    [ 0:R009(P=32.8) | 1:R004(P=29.2) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) | 8:R006(P=9.0) | 9:R010(P=21.6) ]
+  collection #3: R005 P=37.00
+EXTRACT R009 farm=cc5fd (Cullalla Feedlot) F=95.0 t T=143.9 min P=32.78
+  heap after extraction (percolate down):
+    [ 0:R004(P=29.2) | 1:R011(P=23.3) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R010(P=21.6) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) | 8:R006(P=9.0) ]
+  collection #4: R009 P=32.78
+EXTRACT R004 farm=65e30 (Paradise Beef Cattle Feedlot) F=110.0 t T=196.4 min P=29.15
+  heap after extraction (percolate down):
+    [ 0:R011(P=23.3) | 1:R010(P=21.6) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R006(P=9.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) ]
+  collection #5: R004 P=29.15
+EXTRACT R011 farm=f4386 (Peel Pork Piggery) F=52.0 t T=103.7 min P=23.34
+  heap after extraction (percolate down):
+    [ 0:R010(P=21.6) | 1:R008(P=20.1) | 2:R012(P=20.0) | 3:R013(P=16.5) | 4:R006(P=9.0) | 5:R003(P=18.7) | 6:R007(P=6.5) ]
+  collection #6: R011 P=23.34
+EXTRACT R010 farm=48383 (Preston Poultry) F=22.0 t T=31.0 min P=21.64
+  heap after extraction (percolate down):
+    [ 0:R008(P=20.1) | 1:R013(P=16.5) | 2:R012(P=20.0) | 3:R007(P=6.5) | 4:R006(P=9.0) | 5:R003(P=18.7) ]
+  collection #7: R010 P=21.64
+EXTRACT R008 farm=974d7 (Pindari Piggery) F=35.0 t T=74.7 min P=20.06
+  heap after extraction (percolate down):
+    [ 0:R012(P=20.0) | 1:R013(P=16.5) | 2:R003(P=18.7) | 3:R007(P=6.5) | 4:R006(P=9.0) ]
+  collection #8: R008 P=20.06
+EXTRACT R012 farm=24tju (Garstone Sheep Feedlot) F=70.0 t T=179.6 min P=20.04
+  heap after extraction (percolate down):
+    [ 0:R003(P=18.7) | 1:R013(P=16.5) | 2:R006(P=9.0) | 3:R007(P=6.5) ]
+  collection #9: R012 P=20.04
+EXTRACT R003 farm=c4ffa (Treeby Egg Farm) F=12.0 t T=8.5 min P=18.70
+  heap after extraction (percolate down):
+    [ 0:R013(P=16.5) | 1:R007(P=6.5) | 2:R006(P=9.0) ]
+  collection #10: R003 P=18.70
+EXTRACT R013 farm=8d586 (Semini Feedlot) F=75.0 t T=242.7 min P=16.50
+  heap after extraction (percolate down):
+    [ 0:R006(P=9.0) | 1:R007(P=6.5) ]
+  collection #11: R013 P=16.50
+EXTRACT R006 farm=7b117 (Asher Road Farm) F=18.0 t T=90.5 min P=8.96
+  heap after extraction (percolate down):
+    [ 0:R007(P=6.5) ]
+  collection #12: R006 P=8.96
+EXTRACT R007 farm=58yzc (Belvedere Valley Farm) F=40.0 t T=341.0 min P=6.47
+  heap after extraction (percolate down):
+    [ ]  (empty heap)
+  collection #13: R007 P=6.47
+EXTRACT heap is empty - nothing to collect
+  PASS  all 13 requests extracted (5 needed)
+  PASS  priorities come out highest first
+  PASS  heap property held after every extraction
+
+--- Empty heap ---
+PEEK    heap is empty - no requests waiting
+  PASS  peek on an empty heap returns null
+EXTRACT heap is empty - nothing to collect
+  PASS  extract on an empty heap returns null
+
+--- Re-request after collection ---
+REQUEST R100  FarmID='c81cd'  F='50'
+  hash table : found c81cd = Charla Downs Feedlot (Cows/cattle)
+  Dijkstra   : T = 88.7 min
+  priority   : P = 50.0 / ((88.7 + 30) / 60) = 25.27
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R100(P=25.3) ]
+  PASS  a farm can be requested again once collected
+--- Module 3 - Heap scheduling: 16 passed, 0 failed ---

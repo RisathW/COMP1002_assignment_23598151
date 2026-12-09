@@ -1,0 +1,26 @@
+RequestID,FarmID,EstimatedFeedstockTonnes,Note
+R001,c81cd,85,Charla Downs Feedlot - large cattle feedlot (manure)
+R002,bcdff,48,Nambeelup Piggery - effluent solids
+R003,c4ffa,12,Treeby Egg Farm - small load but very close to the hub
+R004,65e30,110,Paradise Beef Cattle Feedlot - large but far south
+R005,doj25,60,Westpork Pinjarra Piggery
+R006,7b117,18,Asher Road Farm - poultry litter
+R007,58yzc,40,Belvedere Valley Farm - farthest reachable farm
+R008,974d7,35,Pindari Piggery
+R009,cc5fd,95,Cullalla Feedlot - north of Perth
+R010,48383,22,Preston Poultry - near the hub
+R011,f4386,52,Peel Pork Piggery
+R012,24tju,70,Garstone Sheep Feedlot
+R013,8d586,75,Semini Feedlot
+R014,5e564,45,EDGE: Australind Piggery is Closed -> isolated vertex -> no route to hub
+R015,f458e,30,EDGE: well-formed FarmID that is not in the dataset (missing record)
+R016,ab#12,20,EDGE: invalid FarmID characters
+R017,c96c9,-10,EDGE: negative feedstock
+R018,c6e42,abc,EDGE: non-numeric feedstock
+R019,60e63,0,EDGE: zero feedstock
+R020,56jwf,750,EDGE: feedstock above the 200 t plausibility limit
+R021,bcdff,20,EDGE: duplicate - farm bcdff already has a pending request (R002)
+R002,qlctx,30,EDGE: duplicate RequestID R002
+R022,0bfa4,55,EDGE: farm record deleted from the hash table before scheduling
+R023,,25,EDGE: missing FarmID
+R024,HUB,10,EDGE: the hub itself (T would be 0) is not a farm in the hash table

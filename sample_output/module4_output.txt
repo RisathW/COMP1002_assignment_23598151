@@ -1,0 +1,71 @@
+=== Module 4 - Sorting ===
+
+--- Correctness (all sizes and conditions) ---
+  PASS  Merge Sort sorts every size and condition
+  PASS  Quick Sort (median-of-three) sorts every size and condition
+  PASS  Quick Sort (first pivot) sorts every size and condition
+  PASS  no record is lost or duplicated
+  PASS  Merge Sort is stable (equal T keep arrival order)
+  sample of 8 records sorted by T:
+    C00004 farm=6bfba (6bfba) F=108.5 t T=23.7 min P=121.23
+    C00001 farm=32e0e (32e0e) F=52.5 t T=30.3 min P=52.24
+    C00007 farm=f8c08 (f8c08) F=41.0 t T=54.5 min P=29.11
+    C00005 farm=770bb (770bb) F=98.0 t T=109.5 min P=42.15
+    C00006 farm=1bac8 (1bac8) F=33.0 t T=120.3 min P=13.17
+    C00003 farm=359cd (359cd) F=5.5 t T=125.2 min P=2.13
+    C00002 farm=18c86 (18c86) F=12.0 t T=129.9 min P=4.50
+    C00008 farm=8d586 (8d586) F=53.0 t T=298.4 min P=9.68
+  (Quick Sort keeps the arrival order of equal T on 1000 records: false - it is not a stable sort)
+  saved 1000 sorted records to sample_output/sorted_collection_records.csv
+
+--- Small and special inputs ---
+  PASS  empty array is fine
+  PASS  null array is ignored without a crash
+  PASS  200 records with the same T are handled
+
+--- Pivot strategy on reversed input ---
+  comparisons for 1000 reversed records:
+    Quick Sort, first pivot    : 453360
+    Quick Sort, median-of-three: 15438
+    Merge Sort                 : 5074
+  PASS  first-pivot Quick Sort degrades towards O(n^2)
+  PASS  Merge Sort uses at most n log2 n comparisons
+
+--- Benchmark (median of 51 runs, microseconds, seed 1002) ---
+Records  Condition      Merge Sort  Quick (median-of-3)  Quick (first pivot)
+100      random                2.9                  1.6                  1.9
+100      nearly sorted         3.9                  1.6                  3.0
+100      reversed              3.1                  3.1                 11.7
+500      random               18.9                 11.4                 13.3
+500      nearly sorted        22.0                 13.8                 26.4
+500      reversed             21.3                 16.6                248.5
+1000     random               47.5                 23.5                 26.5
+1000     nearly sorted        50.6                 27.4                 59.7
+1000     reversed             48.0                 37.9               1147.3
+5000     random              659.6                433.9                442.6
+5000     nearly sorted       374.4                343.3                500.1
+5000     reversed            415.1                266.5              21299.5
+10000    random             2185.2               1342.5               1243.0
+10000    nearly sorted      1123.0                756.2               1774.4
+10000    reversed            923.7                756.6              65457.9
+
+--- Key comparisons (exact) ---
+Records  Condition      Merge Sort  Quick (median-of-3)  Quick (first pivot)
+100      random                544                  714                  686
+100      nearly sorted         458                  697                 1618
+100      reversed              317                  817                 4950
+500      random               3847                 4775                 4758
+500      nearly sorted        3215                 6495                19483
+500      reversed             2249                 6695               119651
+1000     random               8704                10712                10628
+1000     nearly sorted        7680                12250                39703
+1000     reversed             5074                15438               453360
+5000     random              55255                72706                71432
+5000     nearly sorted       51008               118687               319919
+5000     reversed            32586               104708              8347567
+10000    random             120468               172919               170235
+10000    nearly sorted      111449               253537               711891
+10000    reversed            72597               246913             26358616
+  saved the table to sample_output/sorting_benchmark.csv
+  PASS  benchmark finished for 5 sizes x 3 conditions
+--- Module 4 - Sorting: 11 passed, 0 failed ---

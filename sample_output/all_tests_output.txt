@@ -1,0 +1,626 @@
+Loaded 92 farms into the hash table and a network of 93 locations with 179 connections.
+
+=========== Biogas Feedstock Collection Network ===========
+ 1  Module 1 - Graph (farm transport network)
+ 2  Module 2 - Hash table (farm lookup)
+ 3  Module 3 - Heap (collection scheduling)
+ 4  Module 4 - Sorting (collection records)
+ 5  Run ALL demos and tests
+ 6  Reload data (undo changes)
+ 0  Exit
+Choice: === Module 1 - Graph ===
+
+--- Test graph: 12 locations, 12 edges ---
+  H      : B[15.0] A[10.0] 
+  A      : G[30.0] C[12.0] H[10.0] 
+  B      : C[8.0] H[15.0] 
+  C      : D[5.0] B[8.0] A[12.0] 
+  D      : F[20.0] E[9.0] C[5.0] 
+  E      : F[7.0] D[9.0] 
+  F      : G[6.0] D[20.0] E[7.0] 
+  G      : F[6.0] L[11.0] A[30.0] 
+  L      : G[11.0] 
+  I      : J[4.0] 
+  J      : I[4.0] 
+  K      : (isolated - no connections)
+
+--- Construction ---
+  PASS  12 locations inserted
+  PASS  12 undirected edges inserted
+  PASS  edge stored H->A
+  PASS  edge stored A->H (undirected)
+  PASS  K is the only isolated location
+
+--- BFS from H ---
+  BFS from H
+    Level 0: (1) H
+    Level 1: (2) A, B
+    Level 2: (2) C, G
+    Level 3: (3) D, F, L
+    Level 4: (1) E
+    Reachable: 9 of 12
+    Not reachable: I, J, K
+  PASS  levels: H=0, A and B=1, C and G=2, F=3, E=4
+  PASS  I, J, K are not reachable from H
+  BFS from K
+    Level 0: (1) K
+    Reachable: 1 of 12
+    Not reachable: H, A, B, C, D, E, F, G, L, I, J
+  PASS  BFS from isolated K reaches only K
+  BFS: location 'ZZZ' does not exist.
+  PASS  BFS from an invalid location gives null
+
+--- DFS cycle detection ---
+  DFS from H: CYCLE FOUND
+    C -> D -> F -> G -> A -> C
+  PASS  a cycle is found
+  PASS  the cycle is closed (first id repeated at the end)
+  PASS  every step of the cycle is a real edge
+  PASS  DFS from an invalid location gives null
+  DFS from X: no cycle found.
+  PASS  a path has no cycle
+  PASS  cycle in another part is found from isolated P
+
+--- Dijkstra ---
+  Dijkstra H -> F: 43.0 min (5 hops)
+    Path: H -> A -> C -> D -> E -> F
+  Dijkstra H -> L: 51.0 min (3 hops)
+    Path: H -> A -> G -> L
+  PASS  H -> C = 22 (via A, not via B = 23)
+  PASS  H -> F = 43 (H A C D E F)
+  PASS  H -> G = 40 (direct A-G, not via F = 49)
+  PASS  H -> L = 51 (H A G L)
+  PASS  route to L is H, A, G, L
+  Dijkstra H -> I: NO ROUTE (not connected).
+  PASS  H -> I is unreachable
+  Dijkstra: destination 'ZZZ' does not exist.
+  Dijkstra: source 'ZZZ' does not exist.
+  PASS  Dijkstra from an invalid location gives null
+
+--- Edge cases (insertion) ---
+  PASS  duplicate location rejected
+  PASS  blank location id rejected
+  PASS  duplicate edge rejected
+  PASS  reverse duplicate edge rejected
+  PASS  edge to an unknown location rejected
+  PASS  self loop rejected
+  PASS  zero weight rejected
+  PASS  negative weight rejected
+  PASS  NaN weight rejected
+  PASS  rejected edges do not change the edge count
+  PASS  graph grows past its first capacity (100 locations)
+
+--- Real network (data/ files) ---
+  93 locations, 179 connections, 4 isolated
+  Dijkstra HUB -> c81cd: 88.7 min (8 hops)
+    Path: HUB -> 853e0 -> dad62 -> ca42d -> 48383 -> bcdff -> doj25 -> c96c9 -> c81cd
+  Dijkstra HUB -> 5e564: NO ROUTE (not connected).
+  PASS  93 locations (92 farms + hub)
+  PASS  179 connections
+  PASS  closed farms are isolated
+  PASS  HUB -> c81cd takes 88.7 min
+  PASS  an isolated farm has no route from the hub
+--- Module 1 - Graph: 38 passed, 0 failed ---
+=== Module 2 - Hash table ===
+
+--- Inserting 92 farms ---
+  insert 7b117 -> bucket 11
+  insert 5e564 -> bucket 5
+  insert qlctx -> bucket 29
+  insert 853e0 -> bucket 24
+  insert 58yzc -> bucket 8
+  insert 6bfba -> bucket 29
+      COLLISION - chain is now bucket[29]: 6bfba -> qlctx
+  insert d0956 -> bucket 9
+  insert b5492 -> bucket 11
+      COLLISION - chain is now bucket[11]: b5492 -> 7b117
+  insert 2de13 -> bucket 16
+  insert d026f -> bucket 28
+  == after 10 inserts: load factor 0.323 (capacity 31)
+  insert 18c86 -> bucket 8
+      COLLISION - chain is now bucket[8]: 18c86 -> 58yzc
+  insert 975d8 -> bucket 28
+      COLLISION - chain is now bucket[28]: 975d8 -> d026f
+  insert c81cd -> bucket 10
+  insert 32e0e -> bucket 11
+      COLLISION - chain is now bucket[11]: 32e0e -> b5492 -> 7b117
+  insert 3030b -> bucket 8
+      COLLISION - chain is now bucket[8]: 3030b -> 18c86 -> 58yzc
+  insert cc5fd -> bucket 5
+      COLLISION - chain is now bucket[5]: cc5fd -> 5e564
+  insert 3481b -> bucket 4
+  insert 359cd -> bucket 0
+  insert v2jbu -> bucket 12
+  insert 5e29d -> bucket 25
+  == after 20 inserts: load factor 0.645 (capacity 31)
+  insert f0f53 -> bucket 2
+  insert c3746 -> bucket 51  [table resized, capacity now 67]
+  insert e18a0 -> bucket 2
+  insert 50d81 -> bucket 62
+      COLLISION - chain is now bucket[62]: 50d81 -> d026f -> 7b117 -> 3030b
+  insert 24tju -> bucket 59
+      COLLISION - chain is now bucket[59]: 24tju -> c81cd
+  insert c96c9 -> bucket 28
+  insert dad62 -> bucket 35
+  insert 5ac2a -> bucket 42
+  insert d51e6 -> bucket 54
+  insert 2d6d4 -> bucket 32
+      COLLISION - chain is now bucket[32]: 2d6d4 -> 18c86
+  == after 30 inserts: load factor 0.448 (capacity 67)
+  insert 64f18 -> bucket 43
+      COLLISION - chain is now bucket[43]: 64f18 -> 2de13 -> b5492 -> 32e0e
+  insert b2c1d -> bucket 18
+  insert aefea -> bucket 30
+  insert 19285 -> bucket 18
+      COLLISION - chain is now bucket[18]: 19285 -> b2c1d
+  insert 1cc85 -> bucket 7
+  insert f8c08 -> bucket 24
+  insert ae4b8 -> bucket 36
+  insert da16d -> bucket 13
+  insert 95bb1 -> bucket 36
+      COLLISION - chain is now bucket[36]: 95bb1 -> ae4b8
+  insert 60e63 -> bucket 56
+  == after 40 inserts: load factor 0.597 (capacity 67)
+  insert 7d2dd -> bucket 15
+      COLLISION - chain is now bucket[15]: 7d2dd -> f0f53
+  insert a6d66 -> bucket 19
+      COLLISION - chain is now bucket[19]: a6d66 -> 853e0
+  insert a32c5 -> bucket 29
+  insert 7b962 -> bucket 5
+  insert 7096a -> bucket 2
+      COLLISION - chain is now bucket[2]: 7096a -> e18a0
+  insert 30b13 -> bucket 8
+  insert 766c3 -> bucket 73  [table resized, capacity now 137]
+  insert e270d -> bucket 72
+  insert e5940 -> bucket 55
+  insert 2d780 -> bucket 59
+  == after 50 inserts: load factor 0.365 (capacity 137)
+  insert bcdff -> bucket 74
+  insert e33f0 -> bucket 67
+      COLLISION - chain is now bucket[67]: e33f0 -> da16d
+  insert 8ea13 -> bucket 4
+      COLLISION - chain is now bucket[4]: 8ea13 -> 18c86
+  insert 65e30 -> bucket 64
+      COLLISION - chain is now bucket[64]: 65e30 -> 7b962
+  insert f4386 -> bucket 116
+  insert 81f68 -> bucket 58
+  insert 770bb -> bucket 52
+  insert 974d7 -> bucket 81
+      COLLISION - chain is now bucket[81]: 974d7 -> 975d8
+  insert 53a88 -> bucket 60
+  insert 65199 -> bucket 73
+      COLLISION - chain is now bucket[73]: 65199 -> 766c3
+  == after 60 inserts: load factor 0.438 (capacity 137)
+  insert 48383 -> bucket 52
+      COLLISION - chain is now bucket[52]: 48383 -> 770bb
+  insert ce71b -> bucket 136
+  insert 0241e -> bucket 60
+      COLLISION - chain is now bucket[60]: 0241e -> 53a88
+  insert 4dec2 -> bucket 101
+  insert kdhdc -> bucket 102
+  insert ca42d -> bucket 52
+      COLLISION - chain is now bucket[52]: ca42d -> 48383 -> 770bb
+  insert 8d586 -> bucket 73
+      COLLISION - chain is now bucket[73]: 8d586 -> 65199 -> 766c3
+  insert w76rr -> bucket 33
+  insert b2847 -> bucket 34
+      COLLISION - chain is now bucket[34]: b2847 -> 64f18
+  insert c6e42 -> bucket 111
+  == after 70 inserts: load factor 0.511 (capacity 137)
+  insert 1bac8 -> bucket 45
+  insert c4ffa -> bucket 26
+  insert 17e41 -> bucket 23
+  insert fd542 -> bucket 104
+  insert 009a2 -> bucket 73
+      COLLISION - chain is now bucket[73]: 009a2 -> 8d586 -> 65199 -> 766c3
+  insert 0bfa4 -> bucket 98
+      COLLISION - chain is now bucket[98]: 0bfa4 -> 3030b
+  insert mh4yl -> bucket 109
+  insert p2vf9 -> bucket 57
+  insert 5hwge -> bucket 135
+      COLLISION - chain is now bucket[135]: 5hwge -> c3746
+  insert hm23n -> bucket 73
+      COLLISION - chain is now bucket[73]: hm23n -> 009a2 -> 8d586 -> 65199 -> 766c3
+  == after 80 inserts: load factor 0.584 (capacity 137)
+  insert mk2u1 -> bucket 67
+      COLLISION - chain is now bucket[67]: mk2u1 -> e33f0 -> da16d
+  insert sqlks -> bucket 37
+      COLLISION - chain is now bucket[37]: sqlks -> f8c08
+  insert mkc7g -> bucket 107
+      COLLISION - chain is now bucket[107]: mkc7g -> b5492
+  insert emkkr -> bucket 34
+      COLLISION - chain is now bucket[34]: emkkr -> b2847 -> 64f18
+  insert 6yjk9 -> bucket 35
+  insert 3e222 -> bucket 82
+  insert 0211b -> bucket 60
+      COLLISION - chain is now bucket[60]: 0211b -> 0241e -> 53a88
+  insert 17kfx -> bucket 20
+  insert 56jwf -> bucket 125
+  insert 9f85b -> bucket 67
+      COLLISION - chain is now bucket[67]: 9f85b -> mk2u1 -> e33f0 -> da16d
+  == after 90 inserts: load factor 0.657 (capacity 137)
+  insert doj25 -> bucket 119
+      COLLISION - chain is now bucket[119]: doj25 -> 3481b -> 5e29d
+  insert 87034 -> bucket 49
+      COLLISION - chain is now bucket[49]: 87034 -> 6bfba
+  final: records=92 capacity=137 load factor=0.672 collisions=38 resizes=2 longest chain=5 empty buckets=72
+  PASS  every farm inserted without a duplicate
+  PASS  all 92 farms stored (at least 40 required)
+  PASS  load factor stays at or below 0.7
+  PASS  capacity 137 is prime
+
+--- Collision example ---
+  PASS  at least one collision exists
+  bucket[4]: 8ea13 -> 18c86
+  (all of these FarmIDs hash to bucket 4; they are kept in a chain)
+  PASS  collision counter is above 0 (38)
+
+--- Search ---
+  search 7b117 -> FOUND
+  FarmID  : 7b117
+  Name    : Asher Road Farm
+  Species : Chickens
+  Lat,Lng : -31.670609, 115.950745
+  Address : 76 Asher Road, Bullsbrook WA 6084, Australia
+  Status  : Open
+  PASS  successful search returns the record
+  search nope1 -> NOT FOUND (no such FarmID)
+  PASS  unsuccessful search returns null
+  PASS  search(null) is safe
+  PASS  every stored farm can be found again
+
+--- Delete ---
+  delete 6bfba
+  PASS  delete an existing farm
+  PASS  size drops by one
+  search 6bfba after the delete -> NOT FOUND
+  PASS  deleted farm can no longer be found
+  delete 6bfba again -> not deleted (it is not in the table)
+  PASS  deleting it again fails
+  PASS  deleting a missing FarmID fails safely
+  PASS  delete(null) is safe
+  PASS  the other farms are still found after a delete
+  PASS  a deleted farm can be inserted again
+  PASS  duplicate FarmID rejected
+
+--- Validation ---
+  rejected: FarmID is missing
+  PASS  empty FarmID rejected
+  rejected: FarmID 'a b' has an invalid character ' '
+  PASS  FarmID with a space rejected
+  rejected: Farm name is empty
+  PASS  empty farm name rejected
+  rejected: Latitude 'abc' is not a number
+  PASS  non-numeric latitude rejected
+  rejected: Longitude '' is not a number
+  PASS  missing longitude rejected
+  rejected: Latitude 95 is out of range
+  PASS  latitude above 90 rejected
+  rejected: Longitude 200 is out of range
+  PASS  longitude above 180 rejected
+  PASS  insert(null) is safe
+  PASS  a valid record is accepted
+
+--- Resize ---
+  capacity 31 -> 557 after 200 inserts (4 resizes)
+  PASS  table grew
+  PASS  no record lost while resizing
+  PASS  records found after resizing
+
+--- Load factor and performance summary ---
+  records=92 capacity=137 load factor=0.672 collisions=39 resizes=2 longest chain=5 empty buckets=72
+  load factor is kept at or below 0.7; the table starts at 31 buckets and doubles to the next prime.
+  average case: insert, search and delete are O(1): a successful search looks at about 1.34 nodes (1 + load factor / 2).
+  worst case: O(n) if every key hashed to one bucket; here the longest chain is only 5.
+--- Module 2 - Hash table: 31 passed, 0 failed ---
+=== Module 3 - Heap scheduling ===
+
+--- Priority formula P = F / ((T + 30) / 60) ---
+  F=85 t, T=88.7 min -> P=42.97
+  PASS  P(85, 88.7) is about 42.96
+  PASS  transport time of zero works: P(10, 0) = 20
+  PASS  more feedstock gives a higher priority
+  PASS  longer travel gives a lower priority
+
+--- Heap tie-breaking ---
+  PASS  equal priority: more feedstock first (B)
+  PASS  equal priority and feedstock: earlier first (C)
+
+--- Submitting the requests in data/collection_requests.csv ---
+(farm 0bfa4 was deleted from the hash table to test a deleted farm)
+
+REQUEST R001  FarmID='c81cd'  F='85'
+  hash table : found c81cd = Charla Downs Feedlot (Cows/cattle)
+  Dijkstra   : T = 88.7 min
+  priority   : P = 85.0 / ((88.7 + 30) / 60) = 42.97
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) ]
+
+REQUEST R002  FarmID='bcdff'  F='48'
+  hash table : found bcdff = Nambeelup Piggery (Pigs)
+  Dijkstra   : T = 44.7 min
+  priority   : P = 48.0 / ((44.7 + 30) / 60) = 38.55
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) ]
+
+REQUEST R003  FarmID='c4ffa'  F='12'
+  hash table : found c4ffa = Treeby Egg Farm (Chickens)
+  Dijkstra   : T = 8.5 min
+  priority   : P = 12.0 / ((8.5 + 30) / 60) = 18.70
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) ]
+
+REQUEST R004  FarmID='65e30'  F='110'
+  hash table : found 65e30 = Paradise Beef Cattle Feedlot (Cows/cattle)
+  Dijkstra   : T = 196.4 min
+  priority   : P = 110.0 / ((196.4 + 30) / 60) = 29.15
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) ]
+
+REQUEST R005  FarmID='doj25'  F='60'
+  hash table : found doj25 = Westpork - Pinjarra Piggery (Pigs)
+  Dijkstra   : T = 67.3 min
+  priority   : P = 60.0 / ((67.3 + 30) / 60) = 37.00
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) ]
+
+REQUEST R006  FarmID='7b117'  F='18'
+  hash table : found 7b117 = Asher Road Farm (Chickens)
+  Dijkstra   : T = 90.5 min
+  priority   : P = 18.0 / ((90.5 + 30) / 60) = 8.96
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) ]
+
+REQUEST R007  FarmID='58yzc'  F='40'
+  hash table : found 58yzc = Belvedere Valley Farm (Cows/cattle)
+  Dijkstra   : T = 341.0 min
+  priority   : P = 40.0 / ((341.0 + 30) / 60) = 6.47
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) ]
+
+REQUEST R008  FarmID='974d7'  F='35'
+  hash table : found 974d7 = Pindari Piggery (Pigs)
+  Dijkstra   : T = 74.7 min
+  priority   : P = 35.0 / ((74.7 + 30) / 60) = 20.06
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R004(P=29.2) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) ]
+
+REQUEST R009  FarmID='cc5fd'  F='95'
+  hash table : found cc5fd = Cullalla Feedlot (Cows/cattle)
+  Dijkstra   : T = 143.9 min
+  priority   : P = 95.0 / ((143.9 + 30) / 60) = 32.78
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) ]
+
+REQUEST R010  FarmID='48383'  F='22'
+  hash table : found 48383 = Preston Poultry (Chickens)
+  Dijkstra   : T = 31.0 min
+  priority   : P = 22.0 / ((31.0 + 30) / 60) = 21.64
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) ]
+
+REQUEST R011  FarmID='f4386'  F='52'
+  hash table : found f4386 = Peel Pork Piggery (Pigs)
+  Dijkstra   : T = 103.7 min
+  priority   : P = 52.0 / ((103.7 + 30) / 60) = 23.34
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R003(P=18.7) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R006(P=9.0) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) ]
+
+REQUEST R012  FarmID='24tju'  F='70'
+  hash table : found 24tju = Garstone Sheep Feedlot (Sheep)
+  Dijkstra   : T = 179.6 min
+  priority   : P = 70.0 / ((179.6 + 30) / 60) = 20.04
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) | 11:R006(P=9.0) ]
+
+REQUEST R013  FarmID='8d586'  F='75'
+  hash table : found 8d586 = Semini Feedlot (Cows/cattle)
+  Dijkstra   : T = 242.7 min
+  priority   : P = 75.0 / ((242.7 + 30) / 60) = 16.50
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R001(P=43.0) | 1:R002(P=38.6) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R005(P=37.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R011(P=23.3) | 11:R006(P=9.0) | 12:R013(P=16.5) ]
+
+REQUEST R014  FarmID='5e564'  F='45'
+  hash table : found 5e564 = Australind Piggery (Pigs)
+  REJECTED: NO ROUTE - farm 5e564 is not connected to the hub; a valid collection route cannot currently be calculated
+
+REQUEST R015  FarmID='f458e'  F='30'
+  REJECTED: farm f458e is not in the hash table (missing or deleted record)
+
+REQUEST R016  FarmID='ab#12'  F='20'
+  REJECTED: FarmID 'ab#12' has an invalid character '#'
+
+REQUEST R017  FarmID='c96c9'  F='-10'
+  REJECTED: EstimatedFeedstock must be greater than 0 (got -10)
+
+REQUEST R018  FarmID='c6e42'  F='abc'
+  REJECTED: EstimatedFeedstock 'abc' is not a number
+
+REQUEST R019  FarmID='60e63'  F='0'
+  REJECTED: EstimatedFeedstock must be greater than 0 (got 0)
+
+REQUEST R020  FarmID='56jwf'  F='750'
+  REJECTED: EstimatedFeedstock 750 t is above the limit of 200.0 t
+
+REQUEST R021  FarmID='bcdff'  F='20'
+  REJECTED: duplicate - farm bcdff already has pending request R002
+
+REQUEST R002  FarmID='qlctx'  F='30'
+  REJECTED: duplicate RequestID R002
+
+REQUEST R022  FarmID='0bfa4'  F='55'
+  REJECTED: farm 0bfa4 is not in the hash table (missing or deleted record)
+
+REQUEST R023  FarmID=''  F='25'
+  REJECTED: FarmID is missing
+
+REQUEST R024  FarmID='HUB'  F='10'
+  REJECTED: farm HUB is not in the hash table (missing or deleted record)
+
+  PASS  25 requests read
+  PASS  13 valid requests accepted (10 insertions needed)
+  PASS  12 edge-case requests rejected without a crash
+  PASS  heap property held after every insertion
+Heap as a tree:
+    L0: R001(P=43.0)   
+    L1: R002(P=38.6)   R012(P=20.0)   
+    L2: R009(P=32.8)   R005(P=37.0)   R003(P=18.7)   R007(P=6.5)   
+    L3: R008(P=20.1)   R004(P=29.2)   R010(P=21.6)   R011(P=23.3)   R006(P=9.0)   R013(P=16.5)   
+
+--- Extraction (collection order) ---
+PEEK    next collection: R001 farm=c81cd (Charla Downs Feedlot) F=85.0 t T=88.7 min P=42.97
+EXTRACT R001 farm=c81cd (Charla Downs Feedlot) F=85.0 t T=88.7 min P=42.97
+  heap after extraction (percolate down):
+    [ 0:R002(P=38.6) | 1:R005(P=37.0) | 2:R012(P=20.0) | 3:R009(P=32.8) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R004(P=29.2) | 9:R010(P=21.6) | 10:R013(P=16.5) | 11:R006(P=9.0) ]
+  collection #1: R001 P=42.97
+EXTRACT R002 farm=bcdff (Nambeelup Piggery) F=48.0 t T=44.7 min P=38.55
+  heap after extraction (percolate down):
+    [ 0:R005(P=37.0) | 1:R009(P=32.8) | 2:R012(P=20.0) | 3:R004(P=29.2) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R008(P=20.1) | 8:R006(P=9.0) | 9:R010(P=21.6) | 10:R013(P=16.5) ]
+  collection #2: R002 P=38.55
+EXTRACT R005 farm=doj25 (Westpork - Pinjarra Piggery) F=60.0 t T=67.3 min P=37.00
+  heap after extraction (percolate down):
+    [ 0:R009(P=32.8) | 1:R004(P=29.2) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R011(P=23.3) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) | 8:R006(P=9.0) | 9:R010(P=21.6) ]
+  collection #3: R005 P=37.00
+EXTRACT R009 farm=cc5fd (Cullalla Feedlot) F=95.0 t T=143.9 min P=32.78
+  heap after extraction (percolate down):
+    [ 0:R004(P=29.2) | 1:R011(P=23.3) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R010(P=21.6) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) | 8:R006(P=9.0) ]
+  collection #4: R009 P=32.78
+EXTRACT R004 farm=65e30 (Paradise Beef Cattle Feedlot) F=110.0 t T=196.4 min P=29.15
+  heap after extraction (percolate down):
+    [ 0:R011(P=23.3) | 1:R010(P=21.6) | 2:R012(P=20.0) | 3:R008(P=20.1) | 4:R006(P=9.0) | 5:R003(P=18.7) | 6:R007(P=6.5) | 7:R013(P=16.5) ]
+  collection #5: R004 P=29.15
+EXTRACT R011 farm=f4386 (Peel Pork Piggery) F=52.0 t T=103.7 min P=23.34
+  heap after extraction (percolate down):
+    [ 0:R010(P=21.6) | 1:R008(P=20.1) | 2:R012(P=20.0) | 3:R013(P=16.5) | 4:R006(P=9.0) | 5:R003(P=18.7) | 6:R007(P=6.5) ]
+  collection #6: R011 P=23.34
+EXTRACT R010 farm=48383 (Preston Poultry) F=22.0 t T=31.0 min P=21.64
+  heap after extraction (percolate down):
+    [ 0:R008(P=20.1) | 1:R013(P=16.5) | 2:R012(P=20.0) | 3:R007(P=6.5) | 4:R006(P=9.0) | 5:R003(P=18.7) ]
+  collection #7: R010 P=21.64
+EXTRACT R008 farm=974d7 (Pindari Piggery) F=35.0 t T=74.7 min P=20.06
+  heap after extraction (percolate down):
+    [ 0:R012(P=20.0) | 1:R013(P=16.5) | 2:R003(P=18.7) | 3:R007(P=6.5) | 4:R006(P=9.0) ]
+  collection #8: R008 P=20.06
+EXTRACT R012 farm=24tju (Garstone Sheep Feedlot) F=70.0 t T=179.6 min P=20.04
+  heap after extraction (percolate down):
+    [ 0:R003(P=18.7) | 1:R013(P=16.5) | 2:R006(P=9.0) | 3:R007(P=6.5) ]
+  collection #9: R012 P=20.04
+EXTRACT R003 farm=c4ffa (Treeby Egg Farm) F=12.0 t T=8.5 min P=18.70
+  heap after extraction (percolate down):
+    [ 0:R013(P=16.5) | 1:R007(P=6.5) | 2:R006(P=9.0) ]
+  collection #10: R003 P=18.70
+EXTRACT R013 farm=8d586 (Semini Feedlot) F=75.0 t T=242.7 min P=16.50
+  heap after extraction (percolate down):
+    [ 0:R006(P=9.0) | 1:R007(P=6.5) ]
+  collection #11: R013 P=16.50
+EXTRACT R006 farm=7b117 (Asher Road Farm) F=18.0 t T=90.5 min P=8.96
+  heap after extraction (percolate down):
+    [ 0:R007(P=6.5) ]
+  collection #12: R006 P=8.96
+EXTRACT R007 farm=58yzc (Belvedere Valley Farm) F=40.0 t T=341.0 min P=6.47
+  heap after extraction (percolate down):
+    [ ]  (empty heap)
+  collection #13: R007 P=6.47
+EXTRACT heap is empty - nothing to collect
+  PASS  all 13 requests extracted (5 needed)
+  PASS  priorities come out highest first
+  PASS  heap property held after every extraction
+
+--- Empty heap ---
+PEEK    heap is empty - no requests waiting
+  PASS  peek on an empty heap returns null
+EXTRACT heap is empty - nothing to collect
+  PASS  extract on an empty heap returns null
+
+--- Re-request after collection ---
+REQUEST R100  FarmID='c81cd'  F='50'
+  hash table : found c81cd = Charla Downs Feedlot (Cows/cattle)
+  Dijkstra   : T = 88.7 min
+  priority   : P = 50.0 / ((88.7 + 30) / 60) = 25.27
+  ACCEPTED -> heap insert (percolate up). Heap array:
+    [ 0:R100(P=25.3) ]
+  PASS  a farm can be requested again once collected
+--- Module 3 - Heap scheduling: 16 passed, 0 failed ---
+=== Module 4 - Sorting ===
+
+--- Correctness (all sizes and conditions) ---
+  PASS  Merge Sort sorts every size and condition
+  PASS  Quick Sort (median-of-three) sorts every size and condition
+  PASS  Quick Sort (first pivot) sorts every size and condition
+  PASS  no record is lost or duplicated
+  PASS  Merge Sort is stable (equal T keep arrival order)
+  sample of 8 records sorted by T:
+    C00004 farm=6bfba (6bfba) F=108.5 t T=23.7 min P=121.23
+    C00001 farm=32e0e (32e0e) F=52.5 t T=30.3 min P=52.24
+    C00007 farm=f8c08 (f8c08) F=41.0 t T=54.5 min P=29.11
+    C00005 farm=770bb (770bb) F=98.0 t T=109.5 min P=42.15
+    C00006 farm=1bac8 (1bac8) F=33.0 t T=120.3 min P=13.17
+    C00003 farm=359cd (359cd) F=5.5 t T=125.2 min P=2.13
+    C00002 farm=18c86 (18c86) F=12.0 t T=129.9 min P=4.50
+    C00008 farm=8d586 (8d586) F=53.0 t T=298.4 min P=9.68
+  (Quick Sort keeps the arrival order of equal T on 1000 records: false - it is not a stable sort)
+  saved 1000 sorted records to sample_output/sorted_collection_records.csv
+
+--- Small and special inputs ---
+  PASS  empty array is fine
+  PASS  null array is ignored without a crash
+  PASS  200 records with the same T are handled
+
+--- Pivot strategy on reversed input ---
+  comparisons for 1000 reversed records:
+    Quick Sort, first pivot    : 453360
+    Quick Sort, median-of-three: 15438
+    Merge Sort                 : 5074
+  PASS  first-pivot Quick Sort degrades towards O(n^2)
+  PASS  Merge Sort uses at most n log2 n comparisons
+
+--- Benchmark (median of 51 runs, microseconds, seed 1002) ---
+Records  Condition      Merge Sort  Quick (median-of-3)  Quick (first pivot)
+100      random                2.9                  1.6                  1.9
+100      nearly sorted         3.9                  1.6                  3.0
+100      reversed              3.1                  3.1                 11.7
+500      random               18.9                 11.4                 13.3
+500      nearly sorted        22.0                 13.8                 26.4
+500      reversed             21.3                 16.6                248.5
+1000     random               47.5                 23.5                 26.5
+1000     nearly sorted        50.6                 27.4                 59.7
+1000     reversed             48.0                 37.9               1147.3
+5000     random              659.6                433.9                442.6
+5000     nearly sorted       374.4                343.3                500.1
+5000     reversed            415.1                266.5              21299.5
+10000    random             2185.2               1342.5               1243.0
+10000    nearly sorted      1123.0                756.2               1774.4
+10000    reversed            923.7                756.6              65457.9
+
+--- Key comparisons (exact) ---
+Records  Condition      Merge Sort  Quick (median-of-3)  Quick (first pivot)
+100      random                544                  714                  686
+100      nearly sorted         458                  697                 1618
+100      reversed              317                  817                 4950
+500      random               3847                 4775                 4758
+500      nearly sorted        3215                 6495                19483
+500      reversed             2249                 6695               119651
+1000     random               8704                10712                10628
+1000     nearly sorted        7680                12250                39703
+1000     reversed             5074                15438               453360
+5000     random              55255                72706                71432
+5000     nearly sorted       51008               118687               319919
+5000     reversed            32586               104708              8347567
+10000    random             120468               172919               170235
+10000    nearly sorted      111449               253537               711891
+10000    reversed            72597               246913             26358616
+  saved the table to sample_output/sorting_benchmark.csv
+  PASS  benchmark finished for 5 sizes x 3 conditions
+--- Module 4 - Sorting: 11 passed, 0 failed ---
+
+ALL TESTS PASSED
+
+=========== Biogas Feedstock Collection Network ===========
+ 1  Module 1 - Graph (farm transport network)
+ 2  Module 2 - Hash table (farm lookup)
+ 3  Module 3 - Heap (collection scheduling)
+ 4  Module 4 - Sorting (collection records)
+ 5  Run ALL demos and tests
+ 6  Reload data (undo changes)
+ 0  Exit
+Choice: Goodbye.
